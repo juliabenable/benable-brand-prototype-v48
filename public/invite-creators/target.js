@@ -88,7 +88,7 @@
       // A box up top; it turns orange under 3x, and the orange footer tag layers on as well.
       lede.textContent = 'Remove anyone who isn\'t a fit, or prioritize who gets invited first.';
       el = document.createElement('div');
-      el.className = `tg-box tg-box--${q.get('box') || 'icon'}`;   // ?box=white|purple|grey|icon
+      el.className = `tg-box tg-box--${q.get('box') || 'info'}`;   // ?box=info|icon|grey|purple|white
       el.innerHTML = `
         <svg class="tg-box-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
         <div class="tg-box-text">
@@ -96,6 +96,13 @@
           <p class="tg-box-why">The more you approve, the faster your ${spotsText} fill. About 1 in ${PER_SPOT} creators says yes.</p>
         </div>
         <span class="tg-box-tag" aria-live="polite"></span>`;
+      if (el.classList.contains('tg-box--info')) {
+        // Info box (Julia, Dec 3: one text size, reads like an info note, not a headline + subline)
+        el.innerHTML = `
+          <svg class="tg-info-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <svg class="tg-info-w" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/></svg>
+          <p class="tg-info-text" aria-live="polite"></p>`;
+      }
       modal.querySelector('.m-intro').after(el);   // under "Great news" (Julia, Dec 3)
     } else if (LOOK === 'headline') {
       headline.textContent = `Approve at least ${GOAL} creators to fill your ${spotsText}`;
@@ -131,8 +138,11 @@
         el.mini.innerHTML = `<b>${n}</b> / ${GOAL} approved${short ? ` · ${toGo} to go` : ' <i aria-hidden="true">✓</i>'}`;
       } else if (LOOK === 'box') {
         const tag = el.querySelector('.tg-box-tag');
-        tag.hidden = !short || allIn;
-        tag.textContent = `${toGo} under the minimum`;
+        if (tag) { tag.hidden = !short || allIn; tag.textContent = `${toGo} under the minimum`; }
+        const info = el.querySelector('.tg-info-text');
+        if (info) info.innerHTML = short && !allIn
+          ? `You're ${toGo} under the minimum. Approve at least <b>${GOAL} creators</b> to fill your ${spotsText}.`
+          : `Approve at least <b>${GOAL} creators</b> to fill your ${spotsText}. The more you approve, the faster they fill.`;
         const note = document.getElementById('poolNote');
         note.hidden = !short;
         note.classList.toggle('prod-warning', short && !allIn);
