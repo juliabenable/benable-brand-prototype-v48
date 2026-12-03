@@ -95,7 +95,7 @@
           <p class="tg-box-why">The more you approve, the faster your ${spotsText} fill. About 1 in ${PER_SPOT} creators says yes.</p>
         </div>
         <span class="tg-box-tag" aria-live="polite"></span>`;
-      modal.querySelector('.m-body').prepend(el);
+      modal.querySelector('.m-intro').after(el);   // under "Great news" (Julia, Dec 3)
     } else if (LOOK === 'headline') {
       headline.textContent = `Approve at least ${GOAL} creators to fill your ${spotsText}`;
       lede.textContent = `We've selected ${total} for you. ${ratio} Remove anyone who isn't a fit.`;

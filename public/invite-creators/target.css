@@ -111,7 +111,7 @@
 
 /* Box look (Julia's Dec 3 brief): no bar, no count. Calm purple until under 3x, then orange */
 .tg-box {
-  margin: -16px 0 -16px; padding: 18px 22px; border-radius: 16px; display: flex; align-items: center; gap: 16px;
+  margin: -16px 0 -8px; padding: 18px 22px; border-radius: 16px; display: flex; align-items: center; gap: 16px;
   background: #f4f1ff; border: 1px solid #e2dafe; transition: background .2s, border-color .2s;
 }
 .tg-box-text { flex: 1; min-width: 0; }
