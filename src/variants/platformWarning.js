@@ -25,6 +25,31 @@ export function platformMode() {
   return 'confirm';
 }
 
+/* ?platformlook=scare: louder pop-up (Julia Dec 3: "a tad more pazzaz ... scare them a bit more").
+ * The creator crowd is illustrative: no counts shown until matching gives a real split (Logan). */
+const LOOK_KEY = 'nfPlatformLook';
+export function platformLook() {
+  if (typeof window === 'undefined') return 'calm';
+  const q = new URLSearchParams(window.location.search).get('platformlook');
+  if (q === 'scare' || q === 'calm') { try { sessionStorage.setItem(LOOK_KEY, q); } catch (e) { /* demo */ } return q; }
+  try { if (sessionStorage.getItem(LOOK_KEY) === 'scare') return 'scare'; } catch (e) { /* demo */ }
+  return 'calm';
+}
+
+const SCARE = {
+  title: (name) => `${short(name)} only cuts your creator pool`,
+  points: [['users', 'Fewer creators'], ['clock', 'Slower to fill'], ['down', 'Less engagement']],
+  caption: (name) => `${name === 'Instagram only' ? 'TikTok' : 'Instagram'}-first creators drop out`,
+  go: (name) => `Use ${short(name)} only anyway`,
+};
+const ICON = {
+  users: '<path d="M7 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM2.5 15c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2M12 9h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  clock: '<circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l2.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  down: '<path d="M3 6l5 5 3-3 6 6M17 10v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+const CROWD = ['#F9D7C6','#D9D1FB','#CDEBD9','#FBE3A9','#C9E3F8','#F6CFE0','#E3DACB','#D2EFEA','#F3D4D4','#DCDCF5','#FCE0C4','#CFE6C8','#E9D2F4','#C8DFF0','#F7DCC0','#D6EBD8','#F2D0DA','#DAD4F0'];
+const GONE = new Set([1, 3, 4, 7, 9, 10, 13, 15, 16]);
+
 const POOL = { both: 212, 'Instagram only': 118, 'TikTok only': 94 };
 const nameOf = (card) => (card.classList.contains('draft-post-platform-chip') ? card.textContent.trim() : 'both');
 const short = (name) => name.replace(' only', '');
@@ -76,11 +101,26 @@ function confirm(name, onGo) {
       <div class="nfw-main"><p class="nfw-body"></p><ul></ul></div>
       <div class="nfw-foot"><button type="button" class="nfw-keep"></button><button type="button" class="nfw-go"></button></div>
     </div>`;
+  const scare = platformLook() === 'scare';
+  if (scare) {
+    const other = name === 'Instagram only' ? 'tt' : 'ig';
+    wrap.querySelector('.nfw-dlg').classList.add('nfw-scare');
+    wrap.querySelector('.nfw-head').outerHTML = `<div class="nfw-hero"><button type="button" class="nfw-x" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <div class="nfw-crowd" aria-hidden="true">${CROWD.map((c, i) => `<span class="nfw-av${GONE.has(i) ? ' is-gone' : ''}" style="--c:${c};--d:${(GONE.has(i) ? [...GONE].indexOf(i) : 0) * 70 + 450}ms"><svg viewBox="0 0 20 20"><circle cx="10" cy="7.5" r="3.3"/><path d="M3.8 17.5c.6-3.3 3.1-5 6.2-5s5.6 1.7 6.2 5Z"/></svg>${GONE.has(i) ? `<i class="nfw-badge nfw-badge--${other}"></i>` : ''}</span>`).join('')}</div>
+      <p class="nfw-cap"></p><h2 id="nfwTitle"></h2></div>`;
+    wrap.querySelector('.nfw-cap').textContent = SCARE.caption(name);
+    wrap.querySelector('h2').textContent = SCARE.title(name);
+    wrap.querySelector('.nfw-body').remove();
+    wrap.querySelector('ul').innerHTML = SCARE.points.map(([ic, t]) => `<li><span class="nfw-ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">${ICON[ic]}</svg></span><span>${t}</span></li>`).join('');
+    wrap.querySelector('.nfw-keep').textContent = COPY.keep;
+    wrap.querySelector('.nfw-go').textContent = SCARE.go(name);
+  } else {
   wrap.querySelector('h2').textContent = COPY.title(name);
   wrap.querySelector('.nfw-body').textContent = COPY.body;
   wrap.querySelector('ul').innerHTML = COPY.points(name).map((p) => `<li>${p}</li>`).join('');
   wrap.querySelector('.nfw-keep').textContent = COPY.keep;
   wrap.querySelector('.nfw-go').textContent = COPY.go(name);
+  }
   const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });

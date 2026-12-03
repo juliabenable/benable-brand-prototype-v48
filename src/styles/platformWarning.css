@@ -40,4 +40,33 @@
 .nfw-go:hover { background: #f5f3fc; }
 .nfw-keep { background: #7a5cfa; color: #fff; }
 .nfw-keep:hover { background: #6b4fe0; }
-.nfw-foot button:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
+.nfw-foot button:focus { outline: none; }
+.nfw-foot button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(122, 92, 250, .28); }
+
+/* ?platformlook=scare: warm-red hero, a crowd of creators where the other platform's people fade out,
+   icon rows instead of dots. Red is the brief's own "Don'ts" red (#ef4444), tinted. */
+.nfw-scare .nfw-hero { position: relative; padding: 28px 24px 0; text-align: center; background: linear-gradient(180deg, #fef2f2 0%, #fff 100%); }
+.nfw-scare .nfw-x { position: absolute; top: 12px; right: 12px; background: transparent; }
+.nfw-scare .nfw-x:hover { background: #fde4e4; }
+.nfw-crowd { display: grid; grid-template-columns: repeat(9, 32px); gap: 8px; justify-content: center; margin: 4px auto 10px; }
+.nfw-av { position: relative; width: 32px; height: 32px; border-radius: 999px; background: var(--c); display: grid; place-items: center;
+  transition: background .45s ease-out, transform .45s cubic-bezier(.3,0,.2,1); transition-delay: var(--d); }
+.nfw-av svg { width: 20px; height: 20px; fill: rgba(26,26,26,.28); }
+.nfw-av svg { transition: opacity .45s ease-out; transition-delay: var(--d); }
+.nfw-scrim.in .nfw-av.is-gone { background: #f3f3f3; transform: scale(.82); }
+.nfw-scrim.in .nfw-av.is-gone svg { opacity: .35; }
+.nfw-av.is-gone::after { content: ''; position: absolute; inset: -2px; border-radius: 999px; border: 1.5px dashed #ef4444; opacity: 0; transition: opacity .3s ease-out; transition-delay: var(--d); }
+.nfw-scrim.in .nfw-av.is-gone::after { opacity: .7; }
+.nfw-badge { position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #fff; }
+.nfw-badge--tt { background: #1a1a1a; }
+.nfw-badge--tt::before { content: ''; position: absolute; left: 4px; top: 2px; width: 3px; height: 7px; border-radius: 2px; background: #fff; box-shadow: 1px 0 0 #25f4ee, -1px 0 0 #fe2c55; }
+.nfw-badge--ig { background: linear-gradient(45deg, #feda75, #fa7e1e 30%, #d62976 60%, #962fbf 85%); }
+.nfw-badge--ig::before { content: ''; position: absolute; inset: 3px; border-radius: 3px; border: 1.2px solid #fff; }
+.nfw-cap { margin: 0 0 14px; font-size: 12px; line-height: 16px; font-weight: 500; color: #ef4444; }
+.nfw-scare h2 { font-size: 20px; line-height: 26px; font-weight: 700; color: #1a1a1a; }
+.nfw-scare .nfw-main { padding: 20px 24px 24px; }
+.nfw-scare ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.nfw-scare li { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px 12px; border-radius: 12px; background: #fef2f2; color: #1a1a1a; font-size: 13px; line-height: 18px; font-weight: 600; text-align: center; }
+.nfw-scare li::marker { content: ''; }
+.nfw-ic { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; background: #fff; color: #ef4444; }
+@media (prefers-reduced-motion: reduce) { .nfw-av, .nfw-av::after { transition: none; } }
