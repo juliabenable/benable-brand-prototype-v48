@@ -29,19 +29,15 @@
 .nfw-dlg h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; color: #1a1a1a; }
 .nfw-x { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 999px; background: #fff; color: #1a1a1a; cursor: pointer; }
 .nfw-x:hover, .nfw-x:focus-visible { outline: none; background: #f5f3fc; }
-.nfw-main { padding: 20px 24px 24px; }
+.nfw-main { padding: 20px 24px 28px; }
 .nfw-dlg .nfw-body { margin: 0 0 10px; font-size: 14px; line-height: 22px; color: #555; }
 .nfw-dlg ul { margin: 0; padding: 0 0 0 20px; list-style: disc; display: flex; flex-direction: column; gap: 4px; }
 .nfw-dlg li { font-size: 14px; line-height: 22px; color: #555; }
 .nfw-dlg li::marker { color: #555; }
-.nfw-foot { min-height: 76px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 0 20px; border-top: 1px solid #e5e5e5; }
-.nfw-foot button { min-height: 44px; padding: 12px 16px; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.nfw-foot { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0 24px 16px; }
+.nfw-foot button { width: 100%; min-height: 44px; padding: 12px 16px; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .nfw-go { background: #fff; color: #1a1a1a; }
 .nfw-go:hover { background: #f5f3fc; }
 .nfw-keep { background: #7a5cfa; color: #fff; }
 .nfw-keep:hover { background: #6b4fe0; }
 .nfw-foot button:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
-@media (max-width: 560px) {
-  .nfw-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 16px; min-height: 0; }
-  .nfw-foot button { padding: 12px 10px; font-size: 13px; }
-}

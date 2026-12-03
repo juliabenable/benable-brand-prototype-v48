@@ -74,7 +74,7 @@ function confirm(name, onGo) {
     <div class="nfw-dlg" role="dialog" aria-modal="true" aria-labelledby="nfwTitle">
       <div class="nfw-head"><h2 id="nfwTitle"></h2><button type="button" class="nfw-x" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
       <div class="nfw-main"><p class="nfw-body"></p><ul></ul></div>
-      <div class="nfw-foot"><button type="button" class="nfw-go"></button><button type="button" class="nfw-keep"></button></div>
+      <div class="nfw-foot"><button type="button" class="nfw-keep"></button><button type="button" class="nfw-go"></button></div>
     </div>`;
   wrap.querySelector('h2').textContent = COPY.title(name);
   wrap.querySelector('.nfw-body').textContent = COPY.body;
