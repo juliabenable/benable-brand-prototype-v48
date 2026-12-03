@@ -88,8 +88,9 @@
       // A box up top; it turns orange under 3x, and the orange footer tag layers on as well.
       lede.textContent = 'Remove anyone who isn\'t a fit, or prioritize who gets invited first.';
       el = document.createElement('div');
-      el.className = 'tg-box';
+      el.className = `tg-box tg-box--${q.get('box') || 'icon'}`;   // ?box=white|purple|grey|icon
       el.innerHTML = `
+        <svg class="tg-box-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
         <div class="tg-box-text">
           <p class="tg-box-goal">Approve at least ${GOAL} creators</p>
           <p class="tg-box-why">The more you approve, the faster your ${spotsText} fill. About 1 in ${PER_SPOT} creators says yes.</p>

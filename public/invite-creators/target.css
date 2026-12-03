@@ -126,3 +126,12 @@
 .tg-box.is-short .tg-box-why { color: #b45309; }
 @container (max-width: 520px) { .tg-box { flex-direction: column; align-items: flex-start; padding: 16px; } .tg-box-goal { font-size: 16px; } }
 @media (max-width: 600px) { .modal.tgl-box .m-note.prod-warning { display: none; } }
+
+/* Box fills (?box=). White reads like one more dropdown row, so: */
+.tg-box-icon { display: none; flex-shrink: 0; }
+.tg-box--purple:not(.is-short) { background: #f4f1ff; border-color: #e2dafe; }
+.tg-box--purple:not(.is-short) .tg-box-goal { color: #3b2a8f; }
+.tg-box--purple:not(.is-short) .tg-box-why { color: #5b4da6; }
+.tg-box--grey:not(.is-short), .tg-box--icon:not(.is-short) { background: #efefef; border-color: transparent; }
+.tg-box--icon .tg-box-icon { display: block; color: #7a5cfa; }
+.tg-box--icon.is-short .tg-box-icon { color: #b45309; }
