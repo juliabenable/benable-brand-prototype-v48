@@ -109,14 +109,14 @@
 /* ?target=prod: production's yellow footer warning (benable-ui .icm-foot__note--warning) */
 .m-note.prod-warning { flex: 0 1 auto; padding: 8px 14px; border: 1px solid #f6d3a6; border-radius: 12px; background: #fff8ee; color: #b45309; }
 
-/* Box look (Julia's Dec 3 brief): no bar, no count. Calm purple until under 3x, then orange */
+/* Box look (Julia's Dec 3 brief): no bar, no count. White until under 3x, then orange */
 .tg-box {
   margin: -16px 0 -8px; padding: 18px 22px; border-radius: 16px; display: flex; align-items: center; gap: 16px;
-  background: #f4f1ff; border: 1px solid #e2dafe; transition: background .2s, border-color .2s;
+  background: #fff; border: 1px solid #e3e3e3; transition: background .2s, border-color .2s;
 }
 .tg-box-text { flex: 1; min-width: 0; }
-.tg-box-goal { font-size: 18px; font-weight: 600; line-height: 24px; color: #3b2a8f; }
-.tg-box-why { margin-top: 2px; font-size: 14px; line-height: 20px; color: #5b4da6; }
+.tg-box-goal { font-size: 18px; font-weight: 600; line-height: 24px; color: #1c1c1c; }
+.tg-box-why { margin-top: 2px; font-size: 14px; line-height: 20px; color: #717171; }
 .tg-box-tag {
   flex-shrink: 0; padding: 6px 12px; border-radius: 100px; background: #fde6c8; color: #9a4a06;
   font-size: 13px; font-weight: 600; white-space: nowrap;
