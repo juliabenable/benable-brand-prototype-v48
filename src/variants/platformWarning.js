@@ -37,18 +37,18 @@ export function platformLook() {
 }
 
 const SCARE = {
-  title: (name) => `${short(name)} only cuts your creator pool`,
+  title: (name) => `Go ${short(name)} only?`,
   points: [['users', 'Fewer creators'], ['clock', 'Slower to fill'], ['down', 'Less engagement']],
-  caption: (name) => `${name === 'Instagram only' ? 'TikTok' : 'Instagram'}-first creators drop out`,
-  go: (name) => `Use ${short(name)} only anyway`,
+  caption: (name) => `Creators who post mainly on ${name === 'Instagram only' ? 'TikTok' : 'Instagram'} drop out.`,
+  go: (name) => `Use ${short(name)} only`,
 };
 const ICON = {
   users: '<path d="M7 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM2.5 15c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2M12 9h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
   clock: '<circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l2.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
   down: '<path d="M3 6l5 5 3-3 6 6M17 10v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
 };
-const CROWD = ['#F9D7C6','#D9D1FB','#CDEBD9','#FBE3A9','#C9E3F8','#F6CFE0','#E3DACB','#D2EFEA','#F3D4D4','#DCDCF5','#FCE0C4','#CFE6C8','#E9D2F4','#C8DFF0','#F7DCC0','#D6EBD8','#F2D0DA','#DAD4F0'];
-const GONE = new Set([1, 3, 4, 7, 9, 10, 13, 15, 16]);
+const CROWD = ['#F9D7C6','#D9D1FB','#CDEBD9','#FBE3A9','#C9E3F8','#F6CFE0','#E3DACB'];
+const GONE = new Set([1, 3, 5]);
 
 const POOL = { both: 212, 'Instagram only': 118, 'TikTok only': 94 };
 const nameOf = (card) => (card.classList.contains('draft-post-platform-chip') ? card.textContent.trim() : 'both');
@@ -103,11 +103,10 @@ function confirm(name, onGo) {
     </div>`;
   const scare = platformLook() === 'scare';
   if (scare) {
-    const other = name === 'Instagram only' ? 'tt' : 'ig';
     wrap.querySelector('.nfw-dlg').classList.add('nfw-scare');
     wrap.querySelector('.nfw-head').outerHTML = `<div class="nfw-hero"><button type="button" class="nfw-x" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <div class="nfw-crowd" aria-hidden="true">${CROWD.map((c, i) => `<span class="nfw-av${GONE.has(i) ? ' is-gone' : ''}" style="--c:${c};--d:${(GONE.has(i) ? [...GONE].indexOf(i) : 0) * 70 + 450}ms"><svg viewBox="0 0 20 20"><circle cx="10" cy="7.5" r="3.3"/><path d="M3.8 17.5c.6-3.3 3.1-5 6.2-5s5.6 1.7 6.2 5Z"/></svg>${GONE.has(i) ? `<i class="nfw-badge nfw-badge--${other}"></i>` : ''}</span>`).join('')}</div>
-      <p class="nfw-cap"></p><h2 id="nfwTitle"></h2></div>`;
+      <div class="nfw-crowd" aria-hidden="true">${CROWD.map((c, i) => `<span class="nfw-av${GONE.has(i) ? ' is-gone' : ''}" style="--c:${c};--d:${(GONE.has(i) ? [...GONE].indexOf(i) : 0) * 70 + 450}ms"><svg viewBox="0 0 20 20"><circle cx="10" cy="7.5" r="3.3"/><path d="M3.8 17.5c.6-3.3 3.1-5 6.2-5s5.6 1.7 6.2 5Z"/></svg></span>`).join('')}</div>
+      <h2 id="nfwTitle"></h2><p class="nfw-cap"></p></div>`;
     wrap.querySelector('.nfw-cap').textContent = SCARE.caption(name);
     wrap.querySelector('h2').textContent = SCARE.title(name);
     wrap.querySelector('.nfw-body').remove();
