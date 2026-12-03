@@ -15,6 +15,8 @@ import '../styles/variants.css';
 import '../styles/productHooks.css';
 import { enhanceVariants } from '../variants/briefVariants.js';
 import { enhanceProductHooks } from '../variants/productHooks.js';
+import '../styles/platformWarning.css';
+import { choosePlatform, initPlatform } from '../variants/platformWarning.js';
 
 /**
  * First-part flow on the NEW production chrome (Aug 18 2026 capture).
@@ -766,8 +768,9 @@ function wireEditingSection(root, node, key, original) {
 
   // platform choice (Creator's choice / TikTok only / Instagram only)
   const platforms = [...node.querySelectorAll('.draft-post-platform-option, .draft-post-platform-chip')];
+  initPlatform(platforms);
   platforms.forEach((card) => {
-    on(card, () => {
+    on(card, () => choosePlatform(card, platforms, (card) => {
       platforms.forEach((c) => {
         const selected = c === card;
         [...c.classList].filter((cl) => cl.endsWith('--selected')).forEach((cl) => c.classList.remove(cl));
@@ -781,7 +784,7 @@ function wireEditingSection(root, node, key, original) {
         }
         c.setAttribute('aria-pressed', selected ? 'true' : 'false');
       });
-    });
+    }));
   });
 
   // "Add post" tile → production's Add-a-post modal (capture 30)

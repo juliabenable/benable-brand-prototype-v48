@@ -117,3 +117,18 @@
 /* an empty line has nothing to remove */
 .nf .nfp .nfp-panel .text-widget:empty ~ .draft-list-remove { visibility: hidden; }
 .nf .nfp .nfp-panel .draft-list-add[hidden] { display: none; }
+
+/* ---- ?hooksrow=products: the empty section as a full card, one row per product (PROPOSED, Nov 25) ---- */
+.nf .nfp .nfp-empty .nfp-empty-lede { margin: 0 0 12px; font: 400 14px/20px Inter, ui-sans-serif, system-ui, sans-serif; color: #717171; }
+.nf .nfp .nfp-empty .nfp-empty-list { display: flex; flex-direction: column; border: 1px solid #ececec; border-radius: 16px; overflow: hidden; }
+.nf .nfp .nfp-empty .nfp-empty-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 12px 16px;
+  border: 0; border-top: 1px solid #ececec; border-radius: 0; background: #fff; box-shadow: none; outline: none;
+  font: 500 14px/20px Inter, ui-sans-serif, system-ui, sans-serif; color: #1c1c1c; text-align: left; cursor: pointer;
+}
+.nf .nfp .nfp-empty .nfp-empty-row:first-child { border-top: 0; }
+.nf .nfp .nfp-empty .nfp-empty-row:focus { border-color: #ececec; }
+.nf .nfp .nfp-empty .nfp-empty-row:hover, .nf .nfp .nfp-empty .nfp-empty-row:active { background: #faf9ff; }
+.nf .nfp .nfp-empty .nfp-empty-row img, .nf .nfp .nfp-empty .nfp-empty-ph { flex: none; width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: #f1f1f1; }
+.nf .nfp .nfp-empty .nfp-empty-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf .nfp .nfp-empty .nfp-empty-add { flex: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13px; color: #7a5cfa; }

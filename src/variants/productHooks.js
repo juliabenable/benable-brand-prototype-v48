@@ -130,7 +130,13 @@ export function enhanceProductHooks(root, LIVE, api = {}) {
 
   // first visit with ?hooks=demo: seed once (null = never touched; [] = emptied by hand, stays empty)
   let seeded = false;
-  if (LIVE.productHooks == null && new URLSearchParams(window.location.search).get('hooks') === 'demo') {
+  // ?hooksrow= (week of Nov 23 study, PROPOSED): how the section looks before anything is added.
+  //   products = one row per product in a real card · filled = arrives drafted, tagged AI Suggested · (none) = the dashed row
+  const rowMode = (() => {
+    const q = new URLSearchParams(window.location.search).get('hooksrow');
+    try { if (q) sessionStorage.setItem('nfHooksRow', q); return q || sessionStorage.getItem('nfHooksRow') || 'row'; } catch (e) { return q || 'row'; }
+  })();
+  if (LIVE.productHooks == null && (rowMode === 'filled' || new URLSearchParams(window.location.search).get('hooks') === 'demo')) {
     LIVE.productHooks = products.slice(0, DEMO.length).map((p, i) => ({ product: p.name, hooks: [...DEMO[i].hooks], instructions: [...DEMO[i].instructions] }));
     LIVE.productHooksActive = 0;
     seeded = true;
@@ -161,8 +167,8 @@ export function enhanceProductHooks(root, LIVE, api = {}) {
   let tabsEl = null;
   let panelEl = null;
 
-  function addProduct() {
-    const next = unused()[0];
+  function addProduct(name) {
+    const next = (typeof name === 'string' && unused().find((p) => p.name === name)) || unused()[0];
     if (!next) return;
     all().push({ product: next.name, hooks: [], instructions: [] });
     LIVE.productHooksActive = all().length - 1;
@@ -185,6 +191,35 @@ export function enhanceProductHooks(root, LIVE, api = {}) {
   /* ---- the row before anything is added ---- */
   function renderEntry() {
     host.innerHTML = '';
+    if (rowMode === 'products') {
+      // a full card, the size of its neighbours, with one row per product
+      const card = document.createElement('section');
+      card.className = `draft-card ${HASH} nfp-card nfp-empty`;
+      const h = anchor.querySelector('.draft-card-header').cloneNode(true);
+      const title = h.querySelector('h3');
+      if (title) title.textContent = COPY.title;
+      const icon = h.querySelector('.draft-card-icon .icon') || h.querySelector('.draft-card-icon');
+      if (icon) icon.innerHTML = ICON.tag;
+      h.querySelectorAll('.draft-ai-pill, button.draft-card-edit').forEach((el) => el.remove());
+      card.appendChild(h);
+      const lede = document.createElement('p');
+      lede.className = 'nfp-empty-lede';
+      lede.textContent = 'Does one product need its own hook or instruction? Add it here and creators see it in their brief.';
+      card.appendChild(lede);
+      const list = document.createElement('div');
+      list.className = 'nfp-empty-list';
+      products.forEach((p) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'nfp-empty-row';
+        b.innerHTML = `${p.img ? `<img src="${esc(p.img)}" alt="">` : '<span class="nfp-empty-ph"></span>'}<span class="nfp-empty-name">${esc(p.name)}</span><span class="nfp-empty-add">${ICON.plus(12)}<span>Add hooks or instructions</span></span>`;
+        b.addEventListener('click', () => addProduct(p.name));
+        list.appendChild(b);
+      });
+      card.appendChild(list);
+      host.appendChild(card);
+      return;
+    }
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'nfp-entry';
@@ -201,7 +236,7 @@ export function enhanceProductHooks(root, LIVE, api = {}) {
     if (title) title.textContent = COPY.title;
     const icon = h.querySelector('.draft-card-icon .icon') || h.querySelector('.draft-card-icon');
     if (icon) icon.innerHTML = ICON.tag;
-    h.querySelectorAll('.draft-ai-pill').forEach((el) => el.remove()); // the brand writes these, not the AI
+    if (rowMode !== 'filled') h.querySelectorAll('.draft-ai-pill').forEach((el) => el.remove()); // the brand writes these, not the AI
     let btn = h.querySelector('button.draft-card-edit');
     if (!btn) {
       btn = document.createElement('button');

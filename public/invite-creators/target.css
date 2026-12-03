@@ -1,0 +1,110 @@
+/* The approval goal (see target.js). Quiet by default: grey words, a 4px line.
+   Colour only when the brand is short of the goal, and then only on a few words. */
+
+.tg-bar { display: flex; align-items: center; gap: 24px; background: #fff; font-variant-numeric: tabular-nums; }
+.tg-text { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.tg-main { font-size: 14px; font-weight: 500; line-height: 20px; color: #1c1c1c; white-space: nowrap; }
+.tg-main b { font-weight: 600; color: #1c1c1c; }
+.tg-sep { margin: 0 8px; color: #c4c4c4; }
+.tg-state { font-size: 14px; font-weight: 500; line-height: 20px; color: #717171; white-space: nowrap; text-align: right; }
+.tg-bar.is-short .tg-state { color: #b25e09; }
+.tg-main b { color: inherit; }
+.modal.tg-top .tg-bar.is-short, .modal.tg-hold .tg-bar.is-short { background: #fff6ea; border-bottom-color: #f3dcb8; }
+.tg-bar.is-short .tg-main { color: #8a4a06; }
+
+.tg-why {
+  position: relative; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 6px; vertical-align: -2px;
+  border: 1px solid #d5d5d5; border-radius: 100px; font-size: 10px; font-weight: 600; line-height: 1; color: #8a8a8a; cursor: default;
+}
+.tg-tip {
+  position: absolute; left: -8px; top: calc(100% + 8px); z-index: 5; width: 264px; padding: 10px 12px; border-radius: 10px;
+  background: #1c1c1c; color: #fff; font-size: 12px; font-weight: 400; line-height: 16px; text-align: left; white-space: normal;
+  opacity: 0; visibility: hidden; transform: translateY(-2px); transition: opacity .15s, transform .15s, visibility 0s .15s;
+}
+.tg-why:hover .tg-tip, .tg-why:focus-visible .tg-tip { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+.tg-track { position: relative; height: 4px; border-radius: 100px; background: #ececec; }
+.tg-fill, .tg-back { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 100px; transition: width .25s ease-out, left .25s ease-out, background .2s; }
+.tg-fill { background: #1c1c1c; }
+.tg-back { background: #c4c4c4; border-radius: 0 100px 100px 0; }
+.tg-bar.is-short .tg-fill { background: #d98a1f; }
+.tg-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 2px; background: #1c1c1c; box-shadow: 0 0 0 2px #fff; }
+
+/* A + C: pinned under the popup's header, the list scrolls beneath it */
+.modal.tg-top .tg-bar, .modal.tg-hold .tg-bar {
+  position: absolute; left: 0; right: 0; top: 63px; z-index: 2; height: 56px; padding: 0 var(--pad);
+  flex-direction: column; align-items: stretch; justify-content: center; gap: 8px; border-bottom: 1px solid #e3e3e3;
+}
+.modal.tg-top .m-body, .modal.tg-hold .m-body { top: 119px; }
+.modal.tg-top.is-done .tg-bar, .modal.tg-hold.is-done .tg-bar { display: none; }
+
+/* B: beside the Approve button */
+.modal.tg-foot .tg-bar { flex: 1; min-width: 0; flex-direction: column; align-items: stretch; gap: 8px; max-width: 560px; }
+.modal.tg-foot .tg-tip { top: auto; bottom: calc(100% + 8px); }
+
+/* B: the Send pop-up when short. Going back is the main button, sending anyway the quiet one */
+.sum-view.tg-short .tg-primary {
+  width: 100%; height: 48px; border-radius: 12px; background: #7a5cfa; color: #fff; font-size: 16px; font-weight: 500;
+}
+.sum-view.tg-short .tg-quiet { width: auto; height: 48px; padding: 0 16px; background: none; color: #1c1c1c; }
+.tg-sumline { color: #717171; }
+
+/* C: a backup row */
+.nc.row .tg-cap { font-size: 12px; font-weight: 400; color: #aaa; overflow: hidden; text-overflow: ellipsis; }
+.nc.row .tg-rm {
+  font-size: 12px; font-weight: 400; line-height: normal; color: #aaa; text-decoration: underline; text-underline-position: from-font;
+  margin-left: -8px; transition: color .15s;
+}
+.nc.row .tg-rm:hover { color: #717171; }
+.nc.row .tg-rm.tg-yes { color: #c4332b; }
+.nc.row[data-tg=ask] .tg-cap { color: #717171; }
+@container (max-width: 520px) { .nc.row .tg-cap { display: none; } }
+
+/* Clean look (default): a counter in the header, right of the title, left of the close button */
+.tg-count {
+  position: absolute; right: 72px; top: calc(50% - 10px); font-size: 14px; line-height: 20px; color: #717171;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tg-count b { font-weight: 600; color: #1c1c1c; }
+.tg-count.is-short b { color: #b25e09; }
+.tg-count i { font-style: normal; color: #2b7350; margin-left: 2px; }
+.modal.tg-look .m-lede b { font-weight: 600; color: #1c1c1c; }
+@media (max-width: 600px) { .modal.tgl-clean .m-title, .modal.tgl-headline .m-title, .modal.tgl-pill .m-title { display: none; } .tg-count { right: auto; left: 20px; font-size: 15px; } }
+
+/* Card look (default): pinned at the top of the scrolling list */
+.tg-card {
+  position: relative; margin: -16px 0 -16px; padding: 20px 24px 18px; border-radius: 16px;
+  background: #fff; border: 1px solid #e3e3e3; box-shadow: 0 6px 20px rgba(0,0,0,.05); font-variant-numeric: tabular-nums;
+}
+.tg-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.tg-card-goal { font-size: 18px; font-weight: 600; line-height: 24px; color: #1c1c1c; }
+.tg-card-why { margin-top: 2px; font-size: 14px; line-height: 20px; color: #717171; }
+.tg-card-num { font-size: 15px; color: #8a8a8a; white-space: nowrap; line-height: 28px; }
+.tg-card-num b { font-size: 28px; font-weight: 600; color: #1c1c1c; }
+.tg-card.is-short .tg-card-num b { color: #b25e09; }
+.tg-card-track { margin-top: 14px; height: 8px; border-radius: 100px; background: #f0f0f0; overflow: hidden; }
+.tg-card-fill { display: block; height: 100%; border-radius: 100px; background: #d98a1f; transition: width .25s ease-out; }
+.tg-card.is-met .tg-card-fill { background: #2b7350; }
+.tg-card-state { margin-top: 10px; font-size: 14px; font-weight: 600; line-height: 20px; color: #b25e09; }
+.tg-card.is-met .tg-card-state { color: #2b7350; }
+@container (max-width: 520px) { .tg-card { padding: 16px; } .tg-card-goal { font-size: 16px; } .tg-card-num b { font-size: 22px; } }
+
+/* Headline look: the goal is the big line */
+.modal.tgl-headline .m-headline { font-size: 22px; line-height: 28px; }
+
+/* Pill look */
+.tg-pill {
+  position: absolute; right: 72px; top: calc(50% - 15px); height: 30px; padding: 0 14px; border-radius: 100px;
+  display: flex; align-items: center; font-size: 14px; font-weight: 600; white-space: nowrap; background: #f2f2f2; color: #1c1c1c;
+}
+.tg-pill.is-short { background: #fdf0dc; color: #8a4a06; }
+.tg-pill.is-met { background: #eaf6ef; color: #2b7350; }
+@media (max-width: 600px) { .tg-pill { right: auto; left: 20px; } }
+
+.tg-mini { opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.tg-mini.is-on { opacity: 1; transform: none; }
+.tg-mini.is-short { color: #8a4a06; }
+@media (max-width: 600px) { .modal.tgl-card .m-title { transition: opacity .2s; } .modal.tgl-card:has(.tg-mini.is-on) .m-title { opacity: 0; } }
+
+/* ?target=prod: production's yellow footer warning (benable-ui .icm-foot__note--warning) */
+.m-note.prod-warning { flex: 0 1 auto; padding: 8px 14px; border: 1px solid #f6d3a6; border-radius: 12px; background: #fff8ee; color: #b45309; }

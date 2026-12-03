@@ -1,0 +1,109 @@
+/* One platform only: say what it costs before the brand commits (week of Nov 23 study, PROPOSED).
+ *
+ * Tony, standup Nov 24: "maybe we have a warning when they go to change that ... this will cut your
+ * creator population a lot"; Julia: "increase friction ... and make the consequence clear, but
+ * eventually we want the client to be able to do whatever they want."
+ *
+ *   ?platform=note      A: a note appears under the choice once it is narrowed
+ *   ?platform=confirm   B: a pop-up asks before the switch (keeping both is the main button)
+ *   ?platform=pool      C: a live "creators we can match" line that drops when narrowed
+ *   ?platform=off       today's behaviour (default)
+ *
+ * The choice is kept for the visit (sessionStorage) so it survives moving between screens.
+ * POOL numbers are demo values: the real split per brand has to come from matching (Logan).
+ */
+const KEY = 'nfPlatformWarn';
+const MODES = ['note', 'confirm', 'pool', 'off'];
+export function platformMode() {
+  if (typeof window === 'undefined') return 'off';
+  const q = new URLSearchParams(window.location.search).get('platform');
+  if (MODES.includes(q)) { try { sessionStorage.setItem(KEY, q); } catch (e) { /* demo */ } return q; }
+  try { const s = sessionStorage.getItem(KEY); if (MODES.includes(s)) return s; } catch (e) { /* demo */ }
+  return 'off';
+}
+
+const POOL = { both: 212, 'Instagram only': 118, 'TikTok only': 94 };
+const nameOf = (card) => (card.classList.contains('draft-post-platform-chip') ? card.textContent.trim() : 'both');
+const short = (name) => name.replace(' only', '');
+
+export const COPY = {
+  note: (name) => `${name} narrows who we can match. Expect a smaller pool of creators, a slower fill and slightly lower engagement.`,
+  noteBack: "Switch back to creator's choice",
+  title: (name) => `Go ${short(name)} only?`,
+  body: 'Campaigns do best when creators post where they perform best. With one platform:',
+  points: (name) => [
+    `Fewer creators to match: only those whose main platform is ${short(name)}`,
+    'Your campaign takes longer to fill',
+    'Slightly lower engagement on average',
+  ],
+  keep: 'Keep both platforms',
+  go: (name) => `Use ${short(name)} only`,
+  pool: (n) => `About ${n} creators match this campaign`,
+  poolDrop: (n, name) => `About ${n} creators match this campaign, down from ${POOL.both} with ${short(name)} only`,
+};
+
+function render(group, name, mode, pickBoth) {
+  group.querySelectorAll('.nfw').forEach((el) => el.remove());
+  if (mode === 'note' && name !== 'both') {
+    const el = document.createElement('p');
+    el.className = 'nfw nfw-note';
+    el.innerHTML = `<span></span> <button type="button" class="nfw-link"></button>`;
+    el.querySelector('span').textContent = COPY.note(name);
+    el.querySelector('button').textContent = COPY.noteBack;
+    el.querySelector('button').addEventListener('click', (e) => { e.stopPropagation(); pickBoth(); });
+    group.appendChild(el);
+  }
+  if (mode === 'pool') {
+    const el = document.createElement('p');
+    el.className = `nfw nfw-pool${name === 'both' ? '' : ' is-down'}`;
+    const n = POOL[name] || POOL.both;
+    el.innerHTML = name === 'both'
+      ? `<b>About ${n} creators</b> match this campaign`
+      : `<b>About ${n} creators</b> match this campaign, <span>down from ${POOL.both}</span> with ${short(name)} only`;
+    group.appendChild(el);
+  }
+}
+
+function confirm(name, onGo) {
+  const wrap = document.createElement('div');
+  wrap.className = 'nfw-scrim';
+  wrap.innerHTML = `
+    <div class="nfw-dlg" role="dialog" aria-modal="true" aria-labelledby="nfwTitle">
+      <h2 id="nfwTitle"></h2>
+      <p class="nfw-body"></p>
+      <ul></ul>
+      <div class="nfw-foot"><button type="button" class="nfw-keep"></button><button type="button" class="nfw-go"></button></div>
+    </div>`;
+  wrap.querySelector('h2').textContent = COPY.title(name);
+  wrap.querySelector('.nfw-body').textContent = COPY.body;
+  wrap.querySelector('ul').innerHTML = COPY.points(name).map((p) => `<li>${p}</li>`).join('');
+  wrap.querySelector('.nfw-keep').textContent = COPY.keep;
+  wrap.querySelector('.nfw-go').textContent = COPY.go(name);
+  const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
+  wrap.querySelector('.nfw-keep').addEventListener('click', close);
+  wrap.querySelector('.nfw-go').addEventListener('click', () => { close(); onGo(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(wrap);
+  requestAnimationFrame(() => wrap.classList.add('in'));
+  wrap.querySelector('.nfw-keep').focus();
+}
+
+/* Called by NewFlow's platform handler. `apply(card)` performs the selection. */
+export function choosePlatform(card, platforms, apply) {
+  const mode = platformMode();
+  const group = card.closest('.draft-post-platform-group') || card.parentElement;
+  const name = nameOf(card);
+  const both = platforms.find((c) => !c.classList.contains('draft-post-platform-chip'));
+  const done = (c) => { apply(c); render(group, nameOf(c), mode, () => done(both)); };
+  if (mode === 'confirm' && name !== 'both' && card.getAttribute('aria-pressed') !== 'true') return confirm(name, () => done(card));
+  done(card);
+}
+export function initPlatform(platforms) {
+  const mode = platformMode();
+  if (mode !== 'pool' || !platforms.length) return;
+  const group = platforms[0].closest('.draft-post-platform-group') || platforms[0].parentElement;
+  const sel = platforms.find((c) => c.getAttribute('aria-pressed') === 'true') || platforms[0];
+  render(group, nameOf(sel), mode, () => {});
+}
