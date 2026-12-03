@@ -1,14 +1,14 @@
 /* One-platform warning (src/variants/platformWarning.js). Quiet: grey text, colour on a few words only. */
-.nf .draft-post-platform-group .nfw { margin: 10px 0 0; font-size: 13px; line-height: 18px; color: #717171; font-family: inherit; }
-.nf .draft-post-platform-group .nfw-note { display: flex; gap: 6px; align-items: flex-start; color: #1c1c1c; }
-.nf .draft-post-platform-group .nfw-note .nfw-ico { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 1px; color: #0C8EE9; }
+.nf .draft-post-platform-group .nfw { margin: 10px 0 0; font-size: 13px; line-height: 20px; color: #8a8a8a; font-family: inherit; }
+.nf .draft-post-platform-group .nfw-note { display: flex; gap: 6px; align-items: flex-start; color: #555; }
+.nf .draft-post-platform-group .nfw-note .nfw-ico { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 2px; color: #0C8EE9; }
 .nf .draft-post-platform-group .nfw .nfw-link {
   display: inline; padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: #7a5cfa; text-decoration: none;
   text-underline-position: from-font; cursor: pointer; box-shadow: none; outline: none;
 }
 .nf .draft-post-platform-group .nfw .nfw-link:hover { color: #6b4fe0; text-decoration: underline; }
 .nf .draft-post-platform-group .nfw .nfw-link:active, .nf .draft-post-platform-group .nfw .nfw-link:focus { background: none; border: 0; }
-.nf .draft-post-platform-group .nfw-pool b { font-weight: 600; color: #1c1c1c; }
+.nf .draft-post-platform-group .nfw-pool b { font-weight: 600; color: #1a1a1a; }
 .nf .draft-post-platform-group .nfw-pool.is-down b, .nf .draft-post-platform-group .nfw-pool.is-down span { color: #b25e09; }
 
 /* The pop-up sits on body, outside .nf, so the captured button rules never reach it.
@@ -20,27 +20,27 @@
 }
 .nfw-scrim.in { background: rgba(0,0,0,0.32); }
 .nfw-dlg {
-  width: min(480px, 100%); background: #fff; color: #1c1c1c; border-radius: 16px; overflow: hidden;
+  width: min(480px, 100%); background: #fff; color: #1a1a1a; border-radius: 16px; overflow: hidden;
   box-shadow: 0 24px 64px #14110e47; text-align: left;
   opacity: 0; transform: scale(.985); transition: opacity .2s ease-out, transform .28s ease-out;
 }
 .nfw-scrim.in .nfw-dlg { opacity: 1; transform: none; }
 .nfw-head { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 16px 0 24px; border-bottom: 1px solid #e5e5e5; }
-.nfw-dlg h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; color: #000; }
-.nfw-x { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 999px; background: #fff; color: #1c1c1c; cursor: pointer; }
+.nfw-dlg h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; color: #1a1a1a; }
+.nfw-x { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 999px; background: #fff; color: #1a1a1a; cursor: pointer; }
 .nfw-x:hover, .nfw-x:focus-visible { outline: none; background: #f5f3fc; }
 .nfw-main { padding: 20px 24px 24px; }
-.nfw-dlg .nfw-body { margin: 0 0 12px; font-size: 14px; line-height: 20px; color: #717171; }
-.nfw-dlg ul { margin: 0; padding: 0 0 0 20px; list-style: disc; display: flex; flex-direction: column; gap: 6px; }
-.nfw-dlg li { font-size: 14px; line-height: 20px; color: #1c1c1c; }
-.nfw-dlg li::marker { color: #1c1c1c; }
+.nfw-dlg .nfw-body { margin: 0 0 10px; font-size: 14px; line-height: 22px; color: #555; }
+.nfw-dlg ul { margin: 0; padding: 0 0 0 20px; list-style: disc; display: flex; flex-direction: column; gap: 4px; }
+.nfw-dlg li { font-size: 14px; line-height: 22px; color: #555; }
+.nfw-dlg li::marker { color: #555; }
 .nfw-foot { min-height: 76px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 0 20px; border-top: 1px solid #e5e5e5; }
 .nfw-foot button { min-height: 44px; padding: 12px 16px; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-.nfw-go { background: #fff; color: #1c1c1c; }
+.nfw-go { background: #fff; color: #1a1a1a; }
 .nfw-go:hover { background: #f5f3fc; }
 .nfw-keep { background: #7a5cfa; color: #fff; }
 .nfw-keep:hover { background: #6b4fe0; }
-.nfw-foot button:focus-visible { outline: 2px solid #1c1c1c; outline-offset: 2px; }
+.nfw-foot button:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
 @media (max-width: 560px) {
   .nfw-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 16px; min-height: 0; }
   .nfw-foot button { padding: 12px 10px; font-size: 13px; }
