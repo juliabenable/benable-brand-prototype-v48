@@ -7,19 +7,22 @@
  *   ?platform=note      A: a note appears under the choice once it is narrowed
  *   ?platform=confirm   B: a pop-up asks before the switch (keeping both is the main button)
  *   ?platform=pool      C: a live "creators we can match" line that drops when narrowed
- *   ?platform=off       today's behaviour (default)
+ *   ?platform=off       today's behaviour
+ *
+ * Dec 3: B is the default (Julia: "start on both"). After a yes, A's note stays under the choice so
+ * the cost and the way back stay in view. Still PROPOSED until Julia rules.
  *
  * The choice is kept for the visit (sessionStorage) so it survives moving between screens.
  * POOL numbers are demo values: the real split per brand has to come from matching (Logan).
  */
-const KEY = 'nfPlatformWarn';
+const KEY = 'nfPlatformWarn2';
 const MODES = ['note', 'confirm', 'pool', 'off'];
 export function platformMode() {
   if (typeof window === 'undefined') return 'off';
   const q = new URLSearchParams(window.location.search).get('platform');
   if (MODES.includes(q)) { try { sessionStorage.setItem(KEY, q); } catch (e) { /* demo */ } return q; }
   try { const s = sessionStorage.getItem(KEY); if (MODES.includes(s)) return s; } catch (e) { /* demo */ }
-  return 'off';
+  return 'confirm';
 }
 
 const POOL = { both: 212, 'Instagram only': 118, 'TikTok only': 94 };
@@ -44,7 +47,7 @@ export const COPY = {
 
 function render(group, name, mode, pickBoth) {
   group.querySelectorAll('.nfw').forEach((el) => el.remove());
-  if (mode === 'note' && name !== 'both') {
+  if ((mode === 'note' || mode === 'confirm') && name !== 'both') {
     const el = document.createElement('p');
     el.className = 'nfw nfw-note';
     el.innerHTML = `<span></span> <button type="button" class="nfw-link"></button>`;
@@ -102,8 +105,9 @@ export function choosePlatform(card, platforms, apply) {
 }
 export function initPlatform(platforms) {
   const mode = platformMode();
-  if (mode !== 'pool' || !platforms.length) return;
+  if (mode === 'off' || !platforms.length) return;
   const group = platforms[0].closest('.draft-post-platform-group') || platforms[0].parentElement;
   const sel = platforms.find((c) => c.getAttribute('aria-pressed') === 'true') || platforms[0];
-  render(group, nameOf(sel), mode, () => {});
+  const both = platforms.find((c) => !c.classList.contains('draft-post-platform-chip'));
+  render(group, nameOf(sel), mode, () => both && both.click());
 }
