@@ -12,6 +12,7 @@
  *   ?target=hold   C: A + "Not a Fit" becomes "Keep as backup" (Nov 25 study)
  *   ?x=3           creators to approve per spot (default 3)
  *   ?look=card     (default) a white goal card pinned at the top of the list: goal, why, 61 / 75, bar
+ *   ?look=box      Julia's Dec 3 brief to Amine: box up top, no bar, orange + tag under 3x, orange footer tag too
  *   ?look=headline the goal IS the headline; counter in the header
  *   ?look=pill     one sentence under the headline + an amber "Approve 5 more" pill in the header
  *   ?look=clean    one sentence + quiet header counter (Julia: not clear enough)
@@ -82,6 +83,19 @@
       el.mini = mini;
       new IntersectionObserver(([e]) => mini.classList.toggle('is-on', !e.isIntersecting),
         { root: modal.querySelector('.m-body'), threshold: 0, rootMargin: '-60px 0px 0px 0px' }).observe(el);
+    } else if (LOOK === 'box') {
+      // Julia's brief to Amine (Dec 3 call): 3x is a minimum, not a finish line. No bar, no "61 / 66".
+      // A box up top; it turns orange under 3x, and the orange footer tag layers on as well.
+      lede.textContent = 'Remove anyone who isn\'t a fit, or prioritize who gets invited first.';
+      el = document.createElement('div');
+      el.className = 'tg-box';
+      el.innerHTML = `
+        <div class="tg-box-text">
+          <p class="tg-box-goal">Approve at least ${GOAL} creators</p>
+          <p class="tg-box-why">The more you approve, the faster your ${spotsText} fill. About 1 in ${PER_SPOT} creators says yes.</p>
+        </div>
+        <span class="tg-box-tag" aria-live="polite"></span>`;
+      modal.querySelector('.m-body').prepend(el);
     } else if (LOOK === 'headline') {
       headline.textContent = `Approve at least ${GOAL} creators to fill your ${spotsText}`;
       lede.textContent = `We've selected ${total} for you. ${ratio} Remove anyone who isn't a fit.`;
@@ -114,6 +128,15 @@
           : short ? `${toGo} more to go` : 'Goal reached. Approve more if you like them.';
         el.mini.classList.toggle('is-short', short && !allIn);
         el.mini.innerHTML = `<b>${n}</b> / ${GOAL} approved${short ? ` · ${toGo} to go` : ' <i aria-hidden="true">✓</i>'}`;
+      } else if (LOOK === 'box') {
+        const tag = el.querySelector('.tg-box-tag');
+        tag.hidden = !short || allIn;
+        tag.textContent = `${toGo} under the minimum`;
+        const note = document.getElementById('poolNote');
+        note.hidden = !short;
+        note.classList.toggle('prod-warning', short && !allIn);
+        note.textContent = allIn ? `Everyone's approved. We'll find ${GOAL - total} more creators for you.`
+          : `Approve at least ${GOAL} creators for your ${spotsText}, since about 1 in ${PER_SPOT} accept invites.`;
       } else if (LOOK === 'pill') {
         el.textContent = allIn ? `All ${n} approved` : short ? `Approve ${toGo} more` : `✓ ${GOAL} reached`;
       } else {
