@@ -50,8 +50,8 @@ function render(group, name, mode, pickBoth) {
   if ((mode === 'note' || mode === 'confirm') && name !== 'both') {
     const el = document.createElement('p');
     el.className = 'nfw nfw-note';
-    el.innerHTML = `<span></span> <button type="button" class="nfw-link"></button>`;
-    el.querySelector('span').textContent = COPY.note(name);
+    el.innerHTML = `<svg class="nfw-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".8" fill="currentColor"/></svg><span><span class="nfw-txt"></span> <button type="button" class="nfw-link"></button></span>`;
+    el.querySelector('.nfw-txt').textContent = COPY.note(name);
     el.querySelector('button').textContent = COPY.noteBack;
     el.querySelector('button').addEventListener('click', (e) => { e.stopPropagation(); pickBoth(); });
     group.appendChild(el);
@@ -72,10 +72,9 @@ function confirm(name, onGo) {
   wrap.className = 'nfw-scrim';
   wrap.innerHTML = `
     <div class="nfw-dlg" role="dialog" aria-modal="true" aria-labelledby="nfwTitle">
-      <h2 id="nfwTitle"></h2>
-      <p class="nfw-body"></p>
-      <ul></ul>
-      <div class="nfw-foot"><button type="button" class="nfw-keep"></button><button type="button" class="nfw-go"></button></div>
+      <div class="nfw-head"><h2 id="nfwTitle"></h2><button type="button" class="nfw-x" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+      <div class="nfw-main"><p class="nfw-body"></p><ul></ul></div>
+      <div class="nfw-foot"><button type="button" class="nfw-go"></button><button type="button" class="nfw-keep"></button></div>
     </div>`;
   wrap.querySelector('h2').textContent = COPY.title(name);
   wrap.querySelector('.nfw-body').textContent = COPY.body;
@@ -86,6 +85,7 @@ function confirm(name, onGo) {
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
   wrap.querySelector('.nfw-keep').addEventListener('click', close);
+  wrap.querySelector('.nfw-x').addEventListener('click', close);
   wrap.querySelector('.nfw-go').addEventListener('click', () => { close(); onGo(); });
   document.addEventListener('keydown', onKey);
   document.body.appendChild(wrap);
